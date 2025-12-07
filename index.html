@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Franco Olano | Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #121212;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-main: #ffffff;
+            --text-secondary: #b0b0b0;
+            --accent: #00e5ff; /* Neon Cyan */
+            --accent-glow: rgba(0, 229, 255, 0.4);
+            --oracle-red: #ff4d4d; /* Subtle nod to Oracle */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- BACKGROUND EFFECTS --- */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 15% 50%, rgba(0, 229, 255, 0.08), transparent 25%),
+                        radial-gradient(circle at 85% 30%, rgba(100, 0, 255, 0.08), transparent 25%);
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        .hero h3 {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* --- SECTIONS COMMON --- */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 4px;
+            background: var(--accent);
+            bottom: -10px;
+            left: 0;
+        }
+
+        /* --- EDUCATION (FOCUS) --- */
+        .education-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            transition: transform 0.3s;
+        }
+
+        .education-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .uni-icon {
+            font-size: 4rem;
+            color: var(--accent);
+        }
+
+        .edu-details h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .edu-details .status {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: var(--bg-color);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* --- EXPERIENCE GRID --- */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .job-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid var(--oracle-red); /* Oracle colors */
+            transition: 0.3s;
+        }
+
+        .job-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .job-card h4 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .job-card .company {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .job-card ul {
+            list-style-position: inside;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .job-card ul li {
+            margin-bottom: 5px;
+        }
+
+        /* --- SKILLS --- */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .skill-tag {
+            background: rgba(255,255,255,0.05);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: rgba(0, 229, 255, 0.1);
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .skill-tag i {
+            font-size: 1.2rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 50px;
+            text-align: center;
+            background: #0a0a0a;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: var(--text-main);
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            header { padding: 20px; }
+            nav { display: none; } /* Simplified for demo */
+            .education-card { flex-direction: column; text-align: center; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+
+    <header data-aos="fade-down">
+        <div class="logo">Franco<span style="color:white">Olano</span>.</div>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="about">
+        <h3 data-aos="fade-right" data-aos-delay="100">Hello, I'm</h3>
+        <h1 data-aos="fade-right" data-aos-delay="200">Franco Olano</h1>
+        <p data-aos="fade-right" data-aos-delay="300">
+            Computer Engineering Student based in 
+            <span style="color:var(--accent)"><i class="fas fa-map-marker-alt"></i> Barcelona</span>.
+            Specialized in Backend, Systems Integration, and Oracle Technologies.
+        </p>
+        <div data-aos="fade-up" data-aos-delay="400">
+            <a href="#contact" class="btn">Get in Touch</a>
+            <a href="#experience" class="btn" style="border-color: #fff; color: #fff; margin-left: 15px;">View Work</a>
+        </div>
+
+        <div class="scroll-down">
+            <i class="fas fa-chevron-down" style="color: var(--text-secondary)"></i>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title" data-aos="fade-up">Academic Focus</h2>
+        <div class="education-card" data-aos="zoom-in">
+            <div class="uni-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="edu-details">
+                <h3>Computer Engineering</h3>
+                <p class="status">Currently in 3rd Year</p>
+                <p>
+                    My primary focus is deepening my understanding of software architecture, algorithms, and low-level computing. 
+                    I balance my academic rigor with real-world enterprise experience.
+                </p>
+                <div style="margin-top: 15px;">
+                    <span class="badge">Algorithms</span>
+                    <span class="badge">Data Structures</span>
+                    <span class="badge">Software Architecture</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title" data-aos="fade-up">Professional Experience</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 30px;" data-aos="fade-up">
+            3+ Years of hands-on experience in the Oracle ecosystem.
+        </p>
+        
+        <div class="experience-grid">
+            <div class="job-card" data-aos="fade-up" data-aos-delay="100">
+                <h4>Full Stack & APEX Developer</h4>
+                <span class="company">Specialized Oracle Partner</span>
+                <ul>
+                    <li>Developed enterprise applications using Oracle APEX.</li>
+                    <li>Integrated systems using SQL, PL/SQL, and Java.</li>
+                    <li>Frontend customization using basic web tech (JS/CSS).</li>
+                </ul>
+            </div>
+
+            <div class="job-card" data-aos="fade-up" data-aos-delay="200">
+                <h4>Systems Integration & Admin</h4>
+                <span class="company">Specialized Oracle Partner</span>
+                <ul>
+                    <li>Server Administration (Linux/Windows).</li>
+                    <li>Systems Integration Expert acting as the bridge between legacy and modern systems.</li>
+                    <li>Database Administration (DBA) tasks.</li>
+                </ul>
+            </div>
+
+            <div class="job-card" data-aos="fade-up" data-aos-delay="300">
+                <h4>Consulting & Reporting</h4>
+                <span class="company">Specialized Oracle Partner</span>
+                <ul>
+                    <li>Technical consulting for enterprise clients.</li>
+                    <li>Advanced data reporting and analytics.</li>
+                    <li>Client requirement gathering and technical mapping.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title" data-aos="fade-up">Technical Arsenal</h2>
+        <div class="skills-container" data-aos="fade-up">
+            <div class="skill-tag"><i class="fab fa-java"></i> Java</div>
+            <div class="skill-tag"><i class="fab fa-python"></i> Python</div>
+            <div class="skill-tag"><i class="fas fa-database"></i> SQL / PLSQL</div>
+            <div class="skill-tag"><i class="fas fa-code"></i> C / C++</div>
+            <div class="skill-tag"><i class="fas fa-server"></i> Oracle APEX</div>
+            <div class="skill-tag"><i class="fab fa-react"></i> React (Basic)</div>
+            <div class="skill-tag"><i class="fab fa-angular"></i> Angular (Basic)</div>
+            <div class="skill-tag"><i class="fas fa-terminal"></i> Server Admin</div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2 style="margin-bottom: 20px;">Let's Connect</h2>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/franco-olano-melo/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/FrancOlano" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="mailto:olanofranco1@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 0.8rem;">
+            &copy; 2025 Franco Olano. Built in Barcelona.
+        </p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+</html>
