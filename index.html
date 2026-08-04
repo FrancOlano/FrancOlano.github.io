@@ -3,168 +3,381 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Franco Olano | Portfolio</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Franco Olano Melo | Software Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Franco Olano Melo — Software Developer specializing in backend systems, enterprise integrations, and AI-powered web applications. Based in Barcelona.">
+    <meta name="keywords" content="Franco Olano, Software Developer, Backend, Python, Java, FastAPI, Portfolio, Barcelona">
+    <meta name="author" content="Franco Olano Melo">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <style>
-        /* --- CSS VARIABLES & RESET --- */
+        /* ========================================
+           CSS VARIABLES & RESET
+        ======================================== */
         :root {
-            --bg-color: #121212;
-            --card-bg: rgba(255, 255, 255, 0.05);
-            --text-main: #ffffff;
-            --text-secondary: #b0b0b0;
-            --accent: #00e5ff; /* Neon Cyan */
-            --accent-glow: rgba(0, 229, 255, 0.4);
-            --oracle-red: #ff4d4d; /* Subtle nod to Oracle */
+            --bg-primary: #0a0b10;
+            --bg-secondary: #11131a;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-card-hover: rgba(255, 255, 255, 0.06);
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(255, 255, 255, 0.12);
+
+            --text-primary: #e8eaed;
+            --text-secondary: #9aa0a6;
+            --text-tertiary: #5f6368;
+
+            --accent-cyan: #00e5ff;
+            --accent-cyan-dim: rgba(0, 229, 255, 0.15);
+            --accent-cyan-glow: rgba(0, 229, 255, 0.35);
+            --accent-purple: #7c6cff;
+            --accent-purple-dim: rgba(124, 108, 255, 0.15);
+            --accent-green: #33d6a6;
+            --accent-pink: #ff477a;
+
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
             scroll-behavior: smooth;
+            scroll-padding-top: 80px;
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
             overflow-x: hidden;
-            line-height: 1.6;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* --- BACKGROUND EFFECTS --- */
-        .bg-gradient {
+        ::selection {
+            background: var(--accent-cyan-dim);
+            color: var(--accent-cyan);
+        }
+
+        /* ========================================
+           BACKGROUND EFFECTS
+        ======================================== */
+        .bg-mesh {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             z-index: -1;
-            background: radial-gradient(circle at 15% 50%, rgba(0, 229, 255, 0.08), transparent 25%),
-                        radial-gradient(circle at 85% 30%, rgba(100, 0, 255, 0.08), transparent 25%);
+            background:
+                radial-gradient(ellipse 600px 400px at 10% 20%, rgba(0, 229, 255, 0.06), transparent),
+                radial-gradient(ellipse 500px 500px at 80% 50%, rgba(124, 108, 255, 0.05), transparent),
+                radial-gradient(ellipse 400px 300px at 50% 80%, rgba(51, 214, 166, 0.03), transparent);
         }
 
-        /* --- HEADER & NAV --- */
-        header {
-            padding: 20px 50px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .noise-overlay {
             position: fixed;
-            width: 100%;
+            inset: 0;
+            z-index: -1;
+            opacity: 0.015;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* ========================================
+           HEADER & NAVIGATION
+        ======================================== */
+        header {
+            position: fixed;
             top: 0;
-            background: rgba(18, 18, 18, 0.8);
-            backdrop-filter: blur(10px);
+            width: 100%;
             z-index: 1000;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 0 40px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(10, 11, 16, 0.75);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: var(--transition-smooth);
+        }
+
+        header.scrolled {
+            background: rgba(10, 11, 16, 0.92);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
         }
 
         .logo {
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 2px;
+            font-weight: 800;
+            font-size: 1.35rem;
+            letter-spacing: 0.5px;
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+        .logo span {
+            color: var(--text-primary);
+        }
+
+        .nav-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         nav ul {
             display: flex;
             list-style: none;
-        }
-
-        nav ul li {
-            margin-left: 30px;
+            gap: 4px;
         }
 
         nav ul li a {
             text-decoration: none;
-            color: var(--text-main);
-            font-size: 0.9rem;
-            transition: color 0.3s;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition-fast);
         }
 
-        nav ul li a:hover {
-            color: var(--accent);
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
         }
 
-        /* --- HERO SECTION --- */
+        /* Language Toggle */
+        .lang-toggle {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-left: 16px;
+            cursor: pointer;
+        }
+
+        .lang-btn {
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: var(--font-body);
+            color: var(--text-secondary);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            letter-spacing: 0.5px;
+        }
+
+        .lang-btn.active {
+            background: var(--accent-cyan);
+            color: var(--bg-primary);
+            border-radius: 20px;
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            background: none;
+            border: none;
+            z-index: 1001;
+        }
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: var(--transition-fast);
+        }
+        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* ========================================
+           HERO SECTION
+        ======================================== */
         .hero {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            align-items: flex-start;
             padding: 0 10%;
             position: relative;
         }
 
-        .hero h3 {
-            color: var(--accent);
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-            font-weight: 400;
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent-cyan);
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+
+        .hero-label .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(51, 214, 166, 0.4); }
+            50% { opacity: 0.7; box-shadow: 0 0 0 8px rgba(51, 214, 166, 0); }
         }
 
         .hero h1 {
-            font-size: 4rem;
-            line-height: 1.1;
-            margin-bottom: 20px;
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.08;
+            margin-bottom: 24px;
+            letter-spacing: -1.5px;
         }
 
-        .hero p {
-            max-width: 600px;
-            color: var(--text-secondary);
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            max-width: 580px;
             font-size: 1.1rem;
-            margin-bottom: 30px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 36px;
         }
 
-        .btn {
-            display: inline-block;
-            padding: 12px 30px;
-            background: transparent;
-            border: 2px solid var(--accent);
-            color: var(--accent);
-            text-decoration: none;
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            font-size: 0.9rem;
             font-weight: 600;
-            border-radius: 5px;
-            transition: 0.3s;
+            font-family: var(--font-body);
+            color: var(--bg-primary);
+            background: var(--accent-cyan);
+            border: none;
+            border-radius: var(--radius-sm);
             cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition-smooth);
         }
 
-        .btn:hover {
-            background: var(--accent);
-            color: var(--bg-color);
-            box-shadow: 0 0 20px var(--accent-glow);
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-cyan-glow);
         }
 
-        .scroll-down {
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            background: transparent;
+            border: 1.5px solid var(--border-hover);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
             position: absolute;
-            bottom: 30px;
+            bottom: 40px;
             left: 50%;
             transform: translateX(-50%);
-            animation: bounce 2s infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-tertiary);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
-            40% {transform: translateY(-10px);}
-            60% {transform: translateY(-5px);}
+        .scroll-indicator .line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--accent-cyan), transparent);
+            animation: scroll-line 2s ease-in-out infinite;
         }
 
-        /* --- SECTIONS COMMON --- */
+        @keyframes scroll-line {
+            0% { transform: scaleY(0); transform-origin: top; }
+            50% { transform: scaleY(1); transform-origin: top; }
+            51% { transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+
+        /* ========================================
+           SECTION COMMON
+        ======================================== */
         section {
             padding: 100px 10%;
+            position: relative;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
         }
 
         .section-title {
-            font-size: 2rem;
-            margin-bottom: 50px;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
             position: relative;
             display: inline-block;
         }
@@ -172,288 +385,1076 @@
         .section-title::after {
             content: '';
             position: absolute;
-            width: 50%;
-            height: 4px;
-            background: var(--accent);
-            bottom: -10px;
             left: 0;
+            bottom: -8px;
+            width: 48px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            border-radius: 2px;
         }
 
-        /* --- EDUCATION (FOCUS) --- */
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-top: 16px;
+            max-width: 600px;
+        }
+
+        /* ========================================
+           EDUCATION
+        ======================================== */
         .education-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
             padding: 40px;
-            border-radius: 15px;
+            border-radius: var(--radius-lg);
             backdrop-filter: blur(10px);
             display: flex;
-            align-items: center;
-            gap: 30px;
-            transition: transform 0.3s;
+            align-items: flex-start;
+            gap: 32px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .education-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-lg);
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), transparent 50%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .education-card:hover::before {
+            opacity: 1;
         }
 
         .education-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent);
+            transform: translateY(-4px);
+            background: var(--bg-card-hover);
         }
 
         .uni-icon {
-            font-size: 4rem;
-            color: var(--accent);
+            font-size: 2.5rem;
+            color: var(--accent-cyan);
+            min-width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-cyan-dim);
+            border-radius: var(--radius-md);
         }
 
         .edu-details h3 {
-            font-size: 1.8rem;
-            margin-bottom: 10px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 4px;
         }
 
-        .edu-details .status {
+        .edu-details .institution {
+            font-size: 1rem;
+            color: var(--accent-cyan);
+            margin-bottom: 4px;
+        }
+
+        .edu-details .period {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+            margin-bottom: 12px;
+        }
+
+        .edu-details p {
             color: var(--text-secondary);
-            margin-bottom: 15px;
-            font-style: italic;
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         .badge {
-            background: var(--accent);
-            color: var(--bg-color);
-            padding: 5px 10px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            margin-right: 10px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: var(--accent-cyan-dim);
+            color: var(--accent-cyan);
+            letter-spacing: 0.3px;
         }
 
-        /* --- EXPERIENCE GRID --- */
+        /* ========================================
+           EXPERIENCE
+        ======================================== */
+        .experience-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .company-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+        }
+
+        .company-period {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+            font-family: var(--font-mono);
+        }
+
         .experience-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            gap: 24px;
+            margin-top: 32px;
         }
 
         .job-card {
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: 10px;
-            border-left: 4px solid var(--oracle-red); /* Oracle colors */
-            transition: 0.3s;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 28px;
+            border-radius: var(--radius-md);
+            border-left: 3px solid var(--accent-purple);
+            transition: var(--transition-smooth);
+            position: relative;
         }
 
         .job-card:hover {
-            background: rgba(255, 255, 255, 0.08);
+            background: var(--bg-card-hover);
+            border-left-color: var(--accent-cyan);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
         }
 
         .job-card h4 {
-            font-size: 1.4rem;
-            margin-bottom: 5px;
-        }
-
-        .job-card .company {
-            color: var(--accent);
-            font-size: 0.9rem;
-            margin-bottom: 15px;
-            display: block;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--text-primary);
         }
 
         .job-card ul {
-            list-style-position: inside;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
+            list-style: none;
+            padding: 0;
         }
 
         .job-card ul li {
-            margin-bottom: 5px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            padding-left: 16px;
+            position: relative;
+            margin-bottom: 8px;
+            line-height: 1.6;
         }
 
-        /* --- SKILLS --- */
-        .skills-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
+        .job-card ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 9px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
         }
 
-        .skill-tag {
-            background: rgba(255,255,255,0.05);
-            padding: 10px 20px;
-            border-radius: 30px;
-            border: 1px solid rgba(255,255,255,0.1);
+        /* ========================================
+           PROJECTS — FEATURED
+        ======================================== */
+        .projects-grid {
+            display: grid;
+            gap: 32px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+            border-color: var(--border-hover);
+        }
+
+        .project-top {
             display: flex;
             align-items: center;
-            gap: 10px;
-            transition: 0.3s;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
-        .skill-tag:hover {
-            background: rgba(0, 229, 255, 0.1);
-            border-color: var(--accent);
-            color: var(--accent);
-            box-shadow: 0 0 15px var(--accent-glow);
+        .project-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 4px 14px;
+            border-radius: 20px;
         }
 
-        .skill-tag i {
-            font-size: 1.2rem;
+        .project-badge.featured {
+            background: linear-gradient(135deg, var(--accent-cyan-dim), var(--accent-purple-dim));
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 229, 255, 0.2);
         }
 
-        /* --- FOOTER --- */
-        footer {
-            padding: 50px;
-            text-align: center;
-            background: #0a0a0a;
-            border-top: 1px solid rgba(255,255,255,0.05);
+        .project-badge.academic {
+            background: var(--accent-purple-dim);
+            color: var(--accent-purple);
+            border: 1px solid rgba(124, 108, 255, 0.2);
         }
 
-        .social-links {
+        .project-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .project-links a {
+            color: var(--text-tertiary);
+            font-size: 1.1rem;
+            transition: var(--transition-fast);
+            padding: 6px;
+        }
+
+        .project-links a:hover {
+            color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.75;
             margin-bottom: 20px;
         }
 
-        .social-links a {
-            color: var(--text-main);
-            font-size: 1.5rem;
-            margin: 0 15px;
-            transition: 0.3s;
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
-        .social-links a:hover {
-            color: var(--accent);
+        .tech-tag {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            padding: 5px 12px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            transition: var(--transition-fast);
         }
 
-        /* --- MOBILE RESPONSIVE --- */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            header { padding: 20px; }
-            nav { display: none; } /* Simplified for demo */
-            .education-card { flex-direction: column; text-align: center; }
-            section { padding: 60px 5%; }
+        .tech-tag:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            background: var(--accent-cyan-dim);
+        }
+
+        /* ========================================
+           SKILLS
+        ======================================== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .skill-category {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            transition: var(--transition-smooth);
+        }
+
+        .skill-category:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+        }
+
+        .skill-category-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 14px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            transition: var(--transition-fast);
+        }
+
+        .skill-tag:hover {
+            background: var(--accent-cyan-dim);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        /* ========================================
+           FOOTER
+        ======================================== */
+        footer {
+            padding: 60px 10%;
+            text-align: center;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        footer h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .footer-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 28px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 12px;
+        }
+
+        .social-link {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .social-link:hover {
+            background: var(--accent-cyan-dim);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px var(--accent-cyan-glow);
+        }
+
+        .footer-contact {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .footer-contact a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-fast);
+        }
+
+        .footer-contact a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .footer-copy {
+            color: var(--text-tertiary);
+            font-size: 0.78rem;
+            margin-top: 20px;
+        }
+
+        /* ========================================
+           MOBILE RESPONSIVE
+        ======================================== */
+        @media (max-width: 900px) {
+            header { padding: 0 20px; }
+
+            .hamburger { display: flex; }
+
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: var(--bg-secondary);
+                border-left: 1px solid var(--border-subtle);
+                padding: 100px 32px 32px;
+                transition: var(--transition-smooth);
+                z-index: 999;
+            }
+
+            nav.open {
+                right: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            nav ul li a {
+                font-size: 1rem;
+                padding: 12px 16px;
+                display: block;
+            }
+
+            .lang-toggle {
+                margin-left: 0;
+                margin-top: 20px;
+            }
+
+            .nav-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .mobile-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 998;
+            }
+            .mobile-overlay.open { display: block; }
+
+            .hero { padding: 0 6%; }
+            section { padding: 60px 6%; }
+            .education-card { flex-direction: column; padding: 28px; }
+            .experience-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .project-card { padding: 24px; }
+            footer { padding: 40px 6%; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero-cta { flex-direction: column; }
+            .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+            .footer-contact { flex-direction: column; align-items: center; }
         }
     </style>
 </head>
 <body>
 
-    <div class="bg-gradient"></div>
+    <div class="bg-mesh"></div>
+    <div class="noise-overlay"></div>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
 
-    <header data-aos="fade-down">
-        <div class="logo">Franco<span style="color:white">Olano</span>.</div>
-        <nav>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+    <!-- ============ HEADER ============ -->
+    <header id="mainHeader">
+        <a href="#about" class="logo">Franco<span>Olano</span>.</a>
 
-    <section class="hero" id="about">
-        <h3 data-aos="fade-right" data-aos-delay="100">Hello, I'm</h3>
-        <h1 data-aos="fade-right" data-aos-delay="200">Franco Olano</h1>
-        <p data-aos="fade-right" data-aos-delay="300">
-            Computer Engineering Student based in 
-            <span style="color:var(--accent)"><i class="fas fa-map-marker-alt"></i> Barcelona</span>.
-            Specialized in Backend, Systems Integration, and Oracle Technologies.
-        </p>
-        <div data-aos="fade-up" data-aos-delay="400">
-            <a href="#contact" class="btn">Get in Touch</a>
-            <a href="#experience" class="btn" style="border-color: #fff; color: #fff; margin-left: 15px;">View Work</a>
+        <div class="nav-group">
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#about" data-i18n="nav.about">About</a></li>
+                    <li><a href="#education" data-i18n="nav.education">Education</a></li>
+                    <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+                    <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+                    <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+                    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+                <div class="lang-toggle" id="langToggleMobile" style="display:none;">
+                    <button class="lang-btn active" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="es">ES</button>
+                </div>
+            </nav>
+            <div class="lang-toggle" id="langToggleDesktop">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="es">ES</button>
+            </div>
         </div>
 
-        <div class="scroll-down">
-            <i class="fas fa-chevron-down" style="color: var(--text-secondary)"></i>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <main>
+    <section class="hero" id="about">
+        <div class="hero-label" data-aos="fade-right" data-aos-delay="50">
+            <span class="dot"></span>
+            <span data-i18n="hero.label">Open to opportunities</span>
+        </div>
+        <h1 data-aos="fade-right" data-aos-delay="150">
+            <span data-i18n="hero.greeting">Hi, I'm </span><span class="gradient-text">Franco Olano</span>
+        </h1>
+        <p class="hero-description" data-aos="fade-right" data-aos-delay="250" data-i18n="hero.description">
+            Final-year Computer Engineering student at Universitat Pompeu Fabra with professional experience developing enterprise software, web applications, and system integrations. Passionate about solving complex problems and building reliable, scalable solutions.
+        </p>
+        <div class="hero-cta" data-aos="fade-up" data-aos-delay="350">
+            <a href="#projects" class="btn-primary">
+                <i class="fas fa-rocket"></i> <span data-i18n="hero.cta_projects">View Projects</span>
+            </a>
+            <a href="#contact" class="btn-outline">
+                <i class="fas fa-paper-plane"></i> <span data-i18n="hero.cta_contact">Get in Touch</span>
+            </a>
+        </div>
+        <div class="scroll-indicator" data-aos="fade-up" data-aos-delay="600">
+            <span data-i18n="hero.scroll">Scroll</span>
+            <div class="line"></div>
         </div>
     </section>
 
+    <!-- ============ EDUCATION ============ -->
     <section id="education">
-        <h2 class="section-title" data-aos="fade-up">Academic Focus</h2>
-        <div class="education-card" data-aos="zoom-in">
+        <div class="section-header" data-aos="fade-up">
+            <div class="section-label" data-i18n="education.label">01 — Education</div>
+            <h2 class="section-title" data-i18n="education.title">Academic Background</h2>
+        </div>
+
+        <div class="education-card" data-aos="fade-up" data-aos-delay="100">
             <div class="uni-icon">
                 <i class="fas fa-graduation-cap"></i>
             </div>
             <div class="edu-details">
-                <h3>Computer Engineering</h3>
-                <p class="status">Currently in 3rd Year</p>
-                <p>
-                    My primary focus is deepening my understanding of software architecture, algorithms, and low-level computing. 
-                    I balance my academic rigor with real-world enterprise experience.
-                </p>
-                <div style="margin-top: 15px;">
-                    <span class="badge">Algorithms</span>
-                    <span class="badge">Data Structures</span>
-                    <span class="badge">Software Architecture</span>
+                <h3 data-i18n="education.degree">Bachelor's Degree in Computer Engineering</h3>
+                <div class="institution">Universitat Pompeu Fabra</div>
+                <div class="period">2023 — <span data-i18n="education.present">Present</span></div>
+                <p data-i18n="education.description">Deepening my understanding of software architecture, algorithms, and systems-level computing while balancing academic rigor with real-world enterprise engineering experience.</p>
+                <div class="badge-row">
+                    <span class="badge" data-i18n="education.badge1">Deep Learning</span>
+                    <span class="badge" data-i18n="education.badge2">Software Architecture</span>
+                    <span class="badge" data-i18n="education.badge3">Algorithms & Data Structures</span>
+                    <span class="badge" data-i18n="education.badge4">Operating Systems</span>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- ============ EXPERIENCE ============ -->
     <section id="experience">
-        <h2 class="section-title" data-aos="fade-up">Professional Experience</h2>
-        <p style="color: var(--text-secondary); margin-bottom: 30px;" data-aos="fade-up">
-            3+ Years of hands-on experience in the Oracle ecosystem.
-        </p>
-        
+        <div class="section-header" data-aos="fade-up">
+            <div class="section-label" data-i18n="experience.label">02 — Experience</div>
+            <h2 class="section-title" data-i18n="experience.title">Professional Experience</h2>
+            <p class="section-subtitle" data-i18n="experience.subtitle">4 years of hands-on experience across the full enterprise stack.</p>
+        </div>
+
+        <div class="experience-header" data-aos="fade-up">
+            <span class="company-name">Watea S.R.L.</span>
+            <span class="company-period">Aug 2022 — May 2026</span>
+        </div>
+
         <div class="experience-grid">
-            <div class="job-card" data-aos="fade-up" data-aos-delay="100">
-                <h4>Full Stack & APEX Developer</h4>
-                <span class="company">Specialized Oracle Partner</span>
+            <article class="job-card" data-aos="fade-up" data-aos-delay="100">
+                <h4 data-i18n="experience.role1.title">Integration Engineer</h4>
                 <ul>
-                    <li>Developed enterprise applications using Oracle APEX.</li>
-                    <li>Integrated systems using SQL, PL/SQL, and Java.</li>
-                    <li>Frontend customization using basic web tech (JS/CSS).</li>
+                    <li data-i18n="experience.role1.bullet1">Designed and implemented enterprise integrations for electronic invoicing systems</li>
+                    <li data-i18n="experience.role1.bullet2">Deployed and configured production-ready applications across client servers and cloud environments, ensuring reliable and secure operation</li>
+                    <li data-i18n="experience.role1.bullet3">Built integration pipelines using Java, Quarkus, and Apache Camel to bridge legacy and modern systems</li>
                 </ul>
-            </div>
+            </article>
 
-            <div class="job-card" data-aos="fade-up" data-aos-delay="200">
-                <h4>Systems Integration & Admin</h4>
-                <span class="company">Specialized Oracle Partner</span>
+            <article class="job-card" data-aos="fade-up" data-aos-delay="200">
+                <h4 data-i18n="experience.role2.title">Web Developer</h4>
                 <ul>
-                    <li>Server Administration (Linux/Windows).</li>
-                    <li>Systems Integration Expert acting as the bridge between legacy and modern systems.</li>
-                    <li>Database Administration (DBA) tasks.</li>
+                    <li data-i18n="experience.role2.bullet1">Developed full-stack web applications with a focus on backend development</li>
+                    <li data-i18n="experience.role2.bullet2">Built and redesigned web pages using the Angular framework</li>
+                    <li data-i18n="experience.role2.bullet3">Developed low-code enterprise applications using Oracle APEX</li>
                 </ul>
-            </div>
+            </article>
 
-            <div class="job-card" data-aos="fade-up" data-aos-delay="300">
-                <h4>Consulting & Reporting</h4>
-                <span class="company">Specialized Oracle Partner</span>
+            <article class="job-card" data-aos="fade-up" data-aos-delay="300">
+                <h4 data-i18n="experience.role3.title">Database & Server Administrator</h4>
                 <ul>
-                    <li>Technical consulting for enterprise clients.</li>
-                    <li>Advanced data reporting and analytics.</li>
-                    <li>Client requirement gathering and technical mapping.</li>
+                    <li data-i18n="experience.role3.bullet1">Developed and implemented custom database solutions to meet client-specific requirements</li>
+                    <li data-i18n="experience.role3.bullet2">Managed and maintained Oracle Database environments, including Oracle E-Business Suite and Oracle APEX</li>
+                    <li data-i18n="experience.role3.bullet3">Administered Oracle database servers, ensuring reliability, performance, and availability</li>
                 </ul>
-            </div>
+            </article>
         </div>
     </section>
 
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects">
+        <div class="section-header" data-aos="fade-up">
+            <div class="section-label" data-i18n="projects.label">03 — Projects</div>
+            <h2 class="section-title" data-i18n="projects.title">Featured Work</h2>
+            <p class="section-subtitle" data-i18n="projects.subtitle">Personal and academic projects where I explore AI, audio processing, and interactive web applications.</p>
+        </div>
+
+        <div class="projects-grid">
+            <!-- WidiAI -->
+            <article class="project-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="project-top">
+                    <span class="project-badge featured" data-i18n="projects.badge_featured">Featured Project</span>
+                    <div class="project-links">
+                        <a href="https://francolano.github.io/WidiAI" target="_blank" rel="noopener" title="Live Demo">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                        <a href="https://github.com/FrancOlano/WidiAI" target="_blank" rel="noopener" title="Source Code">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                <h3>WidiAI</h3>
+                <p class="project-description" data-i18n="projects.widi.description">
+                    A browser-based AI application that transcribes piano audio into MIDI files. Users can record directly from their microphone or upload audio files, then select between two transcription engines — Transkun and a custom Onsets & Frames neural network — for polyphonic piano transcription. The resulting MIDI can be played back in-browser with a synchronized falling-notes visualizer and exported for use in any digital audio workstation. Built with a privacy-first approach: audio is stored client-side in IndexedDB and server-side temp files are deleted immediately after processing.
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">FastAPI</span>
+                    <span class="tech-tag">PyTorch</span>
+                    <span class="tech-tag">Tone.js</span>
+                    <span class="tech-tag">Web Audio API</span>
+                    <span class="tech-tag">Canvas</span>
+                    <span class="tech-tag">Docker</span>
+                    <span class="tech-tag">IndexedDB</span>
+                </div>
+            </article>
+
+            <!-- ASL Recognition -->
+            <article class="project-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="project-top">
+                    <span class="project-badge academic" data-i18n="projects.badge_academic">Academic — Deep Learning</span>
+                    <div class="project-links">
+                        <a href="https://francolano.github.io/ASL-Recognition-DL/" target="_blank" rel="noopener" title="Live Demo">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                        <a href="https://github.com/FrancOlano/ASL-Recognition-DL" target="_blank" rel="noopener" title="Source Code">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                <h3 data-i18n="projects.asl.title">ASL Fingerspelling Recognition</h3>
+                <p class="project-description" data-i18n="projects.asl.description">
+                    An academic deep learning project exploring American Sign Language (ASL) fingerspelling recognition with PyTorch. The core research compares pretrained versus trained-from-scratch CNN architectures to analyze how transfer learning impacts gesture classification accuracy. The team built a full interactive web interface as a proof-of-concept, demonstrating how a software engineering approach can bridge the gap between a trained model and a deployable product — from real-time webcam capture to on-screen prediction.
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">PyTorch</span>
+                    <span class="tech-tag">OpenCV</span>
+                    <span class="tech-tag">MediaPipe</span>
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">HTML / CSS</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
     <section id="skills">
-        <h2 class="section-title" data-aos="fade-up">Technical Arsenal</h2>
-        <div class="skills-container" data-aos="fade-up">
-            <div class="skill-tag"><i class="fab fa-java"></i> Java</div>
-            <div class="skill-tag"><i class="fab fa-python"></i> Python</div>
-            <div class="skill-tag"><i class="fas fa-database"></i> SQL / PLSQL</div>
-            <div class="skill-tag"><i class="fas fa-code"></i> C / C++</div>
-            <div class="skill-tag"><i class="fas fa-server"></i> Oracle APEX</div>
-            <div class="skill-tag"><i class="fab fa-react"></i> React (Basic)</div>
-            <div class="skill-tag"><i class="fab fa-angular"></i> Angular (Basic)</div>
-            <div class="skill-tag"><i class="fas fa-terminal"></i> Server Admin</div>
+        <div class="section-header" data-aos="fade-up">
+            <div class="section-label" data-i18n="skills.label">04 — Skills</div>
+            <h2 class="section-title" data-i18n="skills.title">Technical Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-category" data-aos="fade-up" data-aos-delay="50">
+                <div class="skill-category-title" data-i18n="skills.cat_languages">Programming Languages</div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">PL/SQL</span>
+                    <span class="skill-tag">C</span>
+                    <span class="skill-tag">C++</span>
+                </div>
+            </div>
+
+            <div class="skill-category" data-aos="fade-up" data-aos-delay="100">
+                <div class="skill-category-title" data-i18n="skills.cat_web">Web Technologies</div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Angular</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">HTML</span>
+                    <span class="skill-tag">CSS</span>
+                    <span class="skill-tag">REST APIs</span>
+                </div>
+            </div>
+
+            <div class="skill-category" data-aos="fade-up" data-aos-delay="150">
+                <div class="skill-category-title" data-i18n="skills.cat_frameworks">Frameworks & Libraries</div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Quarkus</span>
+                    <span class="skill-tag">Apache Camel</span>
+                    <span class="skill-tag">FastAPI</span>
+                    <span class="skill-tag">PyTorch</span>
+                </div>
+            </div>
+
+            <div class="skill-category" data-aos="fade-up" data-aos-delay="200">
+                <div class="skill-category-title" data-i18n="skills.cat_cloud">Cloud & DevOps</div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">Docker Compose</span>
+                    <span class="skill-tag">Nginx</span>
+                </div>
+            </div>
+
+            <div class="skill-category" data-aos="fade-up" data-aos-delay="250">
+                <div class="skill-category-title" data-i18n="skills.cat_enterprise">Enterprise Technologies</div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Oracle APEX</span>
+                    <span class="skill-tag">Oracle BI Publisher</span>
+                    <span class="skill-tag">Oracle EBS</span>
+                    <span class="skill-tag">SOAP</span>
+                    <span class="skill-tag">WSDL</span>
+                    <span class="skill-tag">XML</span>
+                </div>
+            </div>
+
+            <div class="skill-category" data-aos="fade-up" data-aos-delay="300">
+                <div class="skill-category-title" data-i18n="skills.cat_tools">Tools & Technologies</div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Git</span>
+                    <span class="skill-tag">Linux</span>
+                    <span class="skill-tag">Postman</span>
+                    <span class="skill-tag">SQL Developer</span>
+                    <span class="skill-tag">VS Code</span>
+                </div>
+            </div>
         </div>
     </section>
+    </main>
 
+    <!-- ============ FOOTER ============ -->
     <footer id="contact">
-        <h2 style="margin-bottom: 20px;">Let's Connect</h2>
-        <div class="social-links">
-            <a href="https://www.linkedin.com/in/franco-olano-melo/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="https://github.com/FrancOlano" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-            <a href="mailto:olanofranco1@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+        <h2 data-i18n="footer.title">Let's Connect</h2>
+        <p class="footer-subtitle" data-i18n="footer.subtitle">Always open to discussing new projects, creative ideas, or opportunities.</p>
+
+        <div class="footer-contact">
+            <a href="mailto:olanofranco1@gmail.com"><i class="fas fa-envelope"></i> olanofranco1@gmail.com</a>
+            <a href="#"><i class="fas fa-map-marker-alt"></i> Barcelona, <span data-i18n="footer.country">Spain</span></a>
         </div>
-        <p style="color: var(--text-secondary); font-size: 0.8rem;">
-            &copy; 2025 Franco Olano. Built in Barcelona.
-        </p>
+
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/franco-olano-melo/" target="_blank" rel="noopener" class="social-link" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://github.com/FrancOlano" target="_blank" rel="noopener" class="social-link" title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="mailto:olanofranco1@gmail.com" class="social-link" title="Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+
+        <p class="footer-copy">&copy; 2026 Franco Olano Melo. <span data-i18n="footer.tagline">Built in Barcelona.</span></p>
     </footer>
 
+    <!-- ============ SCRIPTS ============ -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({
-            duration: 1000,
-            once: true,
-            offset: 100
+        // ————————————————————————
+        // TRANSLATIONS
+        // ————————————————————————
+        const translations = {
+            en: {
+                "nav.about": "About",
+                "nav.education": "Education",
+                "nav.experience": "Experience",
+                "nav.projects": "Projects",
+                "nav.skills": "Skills",
+                "nav.contact": "Contact",
+
+                "hero.label": "Open to opportunities",
+                "hero.greeting": "Hi, I'm ",
+                "hero.description": "Final-year Computer Engineering student at Universitat Pompeu Fabra with professional experience developing enterprise software, web applications, and system integrations. Passionate about solving complex problems and building reliable, scalable solutions.",
+                "hero.cta_projects": "View Projects",
+                "hero.cta_contact": "Get in Touch",
+                "hero.scroll": "Scroll",
+
+                "education.label": "01 — Education",
+                "education.title": "Academic Background",
+                "education.degree": "Bachelor's Degree in Computer Engineering",
+                "education.present": "Present",
+                "education.description": "Deepening my understanding of software architecture, algorithms, and systems-level computing while balancing academic rigor with real-world enterprise engineering experience.",
+                "education.badge1": "Deep Learning",
+                "education.badge2": "Software Architecture",
+                "education.badge3": "Algorithms & Data Structures",
+                "education.badge4": "Operating Systems",
+
+                "experience.label": "02 — Experience",
+                "experience.title": "Professional Experience",
+                "experience.subtitle": "4 years of hands-on experience across the full enterprise stack.",
+                "experience.role1.title": "Integration Engineer",
+                "experience.role1.bullet1": "Designed and implemented enterprise integrations for electronic invoicing systems",
+                "experience.role1.bullet2": "Deployed and configured production-ready applications across client servers and cloud environments, ensuring reliable and secure operation",
+                "experience.role1.bullet3": "Built integration pipelines using Java, Quarkus, and Apache Camel to bridge legacy and modern systems",
+                "experience.role2.title": "Web Developer",
+                "experience.role2.bullet1": "Developed full-stack web applications with a focus on backend development",
+                "experience.role2.bullet2": "Built and redesigned web pages using the Angular framework",
+                "experience.role2.bullet3": "Developed low-code enterprise applications using Oracle APEX",
+                "experience.role3.title": "Database & Server Administrator",
+                "experience.role3.bullet1": "Developed and implemented custom database solutions to meet client-specific requirements",
+                "experience.role3.bullet2": "Managed and maintained Oracle Database environments, including Oracle E-Business Suite and Oracle APEX",
+                "experience.role3.bullet3": "Administered Oracle database servers, ensuring reliability, performance, and availability",
+
+                "projects.label": "03 — Projects",
+                "projects.title": "Featured Work",
+                "projects.subtitle": "Personal and academic projects where I explore AI, audio processing, and interactive web applications.",
+                "projects.badge_featured": "Featured Project",
+                "projects.badge_academic": "Academic — Deep Learning",
+                "projects.widi.description": "A browser-based AI application that transcribes piano audio into MIDI files. Users can record directly from their microphone or upload audio files, then select between two transcription engines — Transkun and a custom Onsets & Frames neural network — for polyphonic piano transcription. The resulting MIDI can be played back in-browser with a synchronized falling-notes visualizer and exported for use in any digital audio workstation. Built with a privacy-first approach: audio is stored client-side in IndexedDB and server-side temp files are deleted immediately after processing.",
+                "projects.asl.title": "ASL Fingerspelling Recognition",
+                "projects.asl.description": "An academic deep learning project exploring American Sign Language (ASL) fingerspelling recognition with PyTorch. The core research compares pretrained versus trained-from-scratch CNN architectures to analyze how transfer learning impacts gesture classification accuracy. The team built a full interactive web interface as a proof-of-concept, demonstrating how a software engineering approach can bridge the gap between a trained model and a deployable product — from real-time webcam capture to on-screen prediction.",
+
+                "skills.label": "04 — Skills",
+                "skills.title": "Technical Skills",
+                "skills.cat_languages": "Programming Languages",
+                "skills.cat_web": "Web Technologies",
+                "skills.cat_frameworks": "Frameworks & Libraries",
+                "skills.cat_cloud": "Cloud & DevOps",
+                "skills.cat_enterprise": "Enterprise Technologies",
+                "skills.cat_tools": "Tools & Technologies",
+
+                "footer.title": "Let's Connect",
+                "footer.subtitle": "Always open to discussing new projects, creative ideas, or opportunities.",
+                "footer.country": "Spain",
+                "footer.tagline": "Built in Barcelona."
+            },
+            es: {
+                "nav.about": "Sobre mí",
+                "nav.education": "Educación",
+                "nav.experience": "Experiencia",
+                "nav.projects": "Proyectos",
+                "nav.skills": "Habilidades",
+                "nav.contact": "Contacto",
+
+                "hero.label": "Abierto a oportunidades",
+                "hero.greeting": "Hola, soy ",
+                "hero.description": "Estudiante de último año de Ingeniería Informática en la Universitat Pompeu Fabra con experiencia profesional desarrollando software empresarial, aplicaciones web e integraciones de sistemas. Apasionado por resolver problemas complejos y construir soluciones fiables y escalables.",
+                "hero.cta_projects": "Ver Proyectos",
+                "hero.cta_contact": "Contactar",
+                "hero.scroll": "Desliza",
+
+                "education.label": "01 — Educación",
+                "education.title": "Formación Académica",
+                "education.degree": "Grado en Ingeniería Informática",
+                "education.present": "Presente",
+                "education.description": "Profundizando en arquitectura de software, algoritmos y computación a nivel de sistemas, combinando el rigor académico con experiencia real en ingeniería empresarial.",
+                "education.badge1": "Deep Learning",
+                "education.badge2": "Arquitectura de Software",
+                "education.badge3": "Algoritmos y Estructuras de Datos",
+                "education.badge4": "Sistemas Operativos",
+
+                "experience.label": "02 — Experiencia",
+                "experience.title": "Experiencia Profesional",
+                "experience.subtitle": "4 años de experiencia práctica en todo el stack empresarial.",
+                "experience.role1.title": "Ingeniero de Integración",
+                "experience.role1.bullet1": "Diseñó e implementó integraciones empresariales para sistemas de facturación electrónica",
+                "experience.role1.bullet2": "Desplegó y configuró aplicaciones listas para producción en servidores de clientes y entornos cloud, garantizando una operación fiable y segura",
+                "experience.role1.bullet3": "Construyó pipelines de integración con Java, Quarkus y Apache Camel para conectar sistemas legacy con sistemas modernos",
+                "experience.role2.title": "Desarrollador Web",
+                "experience.role2.bullet1": "Desarrolló aplicaciones web full-stack con enfoque en desarrollo backend",
+                "experience.role2.bullet2": "Construyó y rediseñó páginas web utilizando el framework Angular",
+                "experience.role2.bullet3": "Desarrolló aplicaciones empresariales low-code utilizando Oracle APEX",
+                "experience.role3.title": "Administrador de Bases de Datos y Servidores",
+                "experience.role3.bullet1": "Desarrolló e implementó soluciones de bases de datos personalizadas para cumplir con los requisitos específicos de cada cliente",
+                "experience.role3.bullet2": "Gestionó y mantuvo entornos de Oracle Database, incluyendo Oracle E-Business Suite y Oracle APEX",
+                "experience.role3.bullet3": "Administró servidores de bases de datos Oracle, garantizando fiabilidad, rendimiento y disponibilidad",
+
+                "projects.label": "03 — Proyectos",
+                "projects.title": "Proyectos Destacados",
+                "projects.subtitle": "Proyectos personales y académicos donde exploro IA, procesamiento de audio y aplicaciones web interactivas.",
+                "projects.badge_featured": "Proyecto Destacado",
+                "projects.badge_academic": "Académico — Deep Learning",
+                "projects.widi.description": "Una aplicación web de IA que transcribe audio de piano a archivos MIDI. Los usuarios pueden grabar directamente desde su micrófono o subir archivos de audio, y luego seleccionar entre dos motores de transcripción — Transkun y una red neuronal Onsets & Frames personalizada — para la transcripción polifónica de piano. El MIDI resultante se puede reproducir en el navegador con un visualizador sincronizado de notas cayendo y exportar para su uso en cualquier estación de trabajo de audio digital. Construida con un enfoque de privacidad: el audio se almacena localmente en IndexedDB y los archivos temporales del servidor se eliminan inmediatamente tras el procesamiento.",
+                "projects.asl.title": "Reconocimiento de Deletreo ASL",
+                "projects.asl.description": "Un proyecto académico de deep learning que explora el reconocimiento del deletreo manual del Lenguaje de Señas Americano (ASL) con PyTorch. La investigación central compara arquitecturas CNN preentrenadas frente a entrenadas desde cero para analizar cómo el transfer learning impacta en la precisión de clasificación de gestos. El equipo construyó una interfaz web interactiva completa como prueba de concepto, demostrando cómo un enfoque de ingeniería de software puede cerrar la brecha entre un modelo entrenado y un producto desplegable — desde la captura de webcam en tiempo real hasta la predicción en pantalla.",
+
+                "skills.label": "04 — Habilidades",
+                "skills.title": "Habilidades Técnicas",
+                "skills.cat_languages": "Lenguajes de Programación",
+                "skills.cat_web": "Tecnologías Web",
+                "skills.cat_frameworks": "Frameworks y Librerías",
+                "skills.cat_cloud": "Cloud y DevOps",
+                "skills.cat_enterprise": "Tecnologías Empresariales",
+                "skills.cat_tools": "Herramientas y Tecnologías",
+
+                "footer.title": "Conectemos",
+                "footer.subtitle": "Siempre abierto a discutir nuevos proyectos, ideas creativas u oportunidades.",
+                "footer.country": "España",
+                "footer.tagline": "Hecho en Barcelona."
+            }
+        };
+
+        // ————————————————————————
+        // LANGUAGE SWITCHER
+        // ————————————————————————
+        let currentLang = localStorage.getItem('portfolio-lang') || 'en';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('portfolio-lang', lang);
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            // Update active state on all lang buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+        }
+
+        // Bind all language buttons
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
         });
+
+        // ————————————————————————
+        // MOBILE MENU
+        // ————————————————————————
+        const hamburger = document.getElementById('hamburger');
+        const mainNav = document.getElementById('mainNav');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const langToggleMobile = document.getElementById('langToggleMobile');
+        const langToggleDesktop = document.getElementById('langToggleDesktop');
+
+        function closeMenu() {
+            hamburger.classList.remove('open');
+            mainNav.classList.remove('open');
+            mobileOverlay.classList.remove('open');
+        }
+
+        hamburger.addEventListener('click', () => {
+            const isOpen = hamburger.classList.toggle('open');
+            mainNav.classList.toggle('open');
+            mobileOverlay.classList.toggle('open');
+        });
+
+        mobileOverlay.addEventListener('click', closeMenu);
+
+        // Close menu when clicking a nav link
+        mainNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        // Show/hide correct lang toggle based on viewport
+        function handleResize() {
+            if (window.innerWidth <= 900) {
+                langToggleMobile.style.display = 'flex';
+                langToggleDesktop.style.display = 'none';
+            } else {
+                langToggleMobile.style.display = 'none';
+                langToggleDesktop.style.display = 'flex';
+                closeMenu();
+            }
+        }
+        window.addEventListener('resize', handleResize);
+        handleResize();
+
+        // ————————————————————————
+        // HEADER SCROLL EFFECT
+        // ————————————————————————
+        const mainHeader = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            mainHeader.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // ————————————————————————
+        // ACTIVE NAV LINK
+        // ————————————————————————
+        const sections = document.querySelectorAll('section, footer');
+        const navLinks = document.querySelectorAll('nav ul li a');
+
+        const observerOptions = { rootMargin: '-30% 0px -70% 0px' };
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    navLinks.forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        // ————————————————————————
+        // AOS INIT
+        // ————————————————————————
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 80,
+            easing: 'ease-out-cubic'
+        });
+
+        // ————————————————————————
+        // APPLY SAVED LANGUAGE
+        // ————————————————————————
+        setLanguage(currentLang);
     </script>
+
 </body>
 </html>
